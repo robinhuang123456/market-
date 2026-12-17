@@ -1,0 +1,8 @@
+node_modules/
+.next/
+data/
+.auth-secret
+.alipay-sandbox.json
+.alipay-sandbox.*
+.env*
+*.tsbuildinfo

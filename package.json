@@ -1,0 +1,25 @@
+{
+  "name": "market",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3200",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/alipay.test.mjs"
+  },
+  "dependencies": {
+    "@tdesign-react/chat": "^1.2.0",
+    "alipay-sdk": "^4.14.0",
+    "next": "16.5.0",
+    "node-sqlite3-wasm": "^0.8.62",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
