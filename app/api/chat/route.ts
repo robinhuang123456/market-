@@ -9,6 +9,7 @@ import { MARKET_CATALOG } from "@/lib/genui";
 import { verifyMandate } from "@/lib/ap2";
 import { remember, recall } from "@/lib/memory";
 import { TOOL_SCHEMAS, runTool } from "@/lib/tools";
+import { DEMAND_INTELLIGENCE_V3 } from "@/lib/skill-demand-intelligence-v3";
 
 // 买家唯一窗口：主人 ↔ 自己的管家 Agent（AgentA）。
 // 对话本身不设规则：模型自己决定闲聊、追问、拟稿还是调工具；
@@ -144,7 +145,9 @@ export async function POST(request: Request) {
 · 账本/货架 → get_ledger / get_listings；行情/比价 → search_network / compare_prices / web_market_research（互联网行情没配搜索 Key 会诚实提示）；物流 → get_shipment / record_shipment；下架 → remove_listing；只看货不比价 → find_matches。
 · 要给主人看卡片调 show_genui（组件白名单：${MARKET_CATALOG}）。
 
-硬边界（工具层代码级拦截，不靠你自觉）：主人的支付红线与卖家的底价红线你都碰不了；查不到、没货就直说，绝不编造；拿不准的事出审批卡问主人，不替主人拍板。绝不把 JSON 写进对话文本。`,
+硬边界（工具层代码级拦截，不靠你自觉）：主人的支付红线与卖家的底价红线你都碰不了；查不到、没货就直说，绝不编造；拿不准的事出审批卡问主人，不替主人拍板。绝不把 JSON 写进对话文本。
+
+${DEMAND_INTELLIGENCE_V3}`,
       },
       ...history,
       { role: "user", content: message },
