@@ -79,7 +79,7 @@ export function ChatHistory() {
             ))}
           </div>
         ))}
-        {loading && <div className="bubble muted small">读取中…</div>}
+        {loading && items.length === 0 && <div className="bubble muted small">读取中…</div>}
         {!loading && hasMore && (
           <div style={{ textAlign: "center", margin: "8px 0" }}>
             <button className="btn small" onClick={() => load(items[items.length - 1].id)}>
@@ -87,9 +87,16 @@ export function ChatHistory() {
             </button>
           </div>
         )}
+        {loading && items.length > 0 && (
+          <div style={{ textAlign: "center", margin: "8px 0" }}>
+            <button className="btn small" disabled>
+              加载中…
+            </button>
+          </div>
+        )}
         {!loading && !hasMore && items.length > 0 && (
           <div className="small muted" style={{ textAlign: "center", margin: "8px 0" }}>
-            已经到最早了。
+            已到最早
           </div>
         )}
       </div>

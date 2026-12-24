@@ -16,6 +16,10 @@ const SECTIONS = [
     label: "我买 · 管家替我买",
     items: [{ href: "/guest", label: "我的管家" }],
   },
+  {
+    label: "历史",
+    items: [{ href: "/chats", label: "聊天记录" }],
+  },
 ];
 
 export function NavShell({ current, children }: { current: string; children: React.ReactNode }) {
